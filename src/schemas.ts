@@ -99,3 +99,16 @@ export const moderateInput = z
   .strict();
 export const emptyInput = z.object({}).strict();
 export type MessageInput = z.infer<typeof messageInput>;
+
+export const feedbackInput = z
+  .object({
+    version: z.number().int().positive().optional(),
+    rating: z.enum(['helpful', 'not_helpful', 'clear']).optional(),
+    verification: z.string().trim().min(16).max(500).nullable().optional(),
+  })
+  .strict()
+  .refine(
+    (v) => v.rating !== undefined || v.verification !== undefined,
+    'Supply rating or verification',
+  );
+export const acceptInput = z.object({ answer_id: resourceId.nullable() }).strict();

@@ -7,13 +7,13 @@
     "url": "https://github.com/IvGolovach/agentcommons-mcp",
     "source": "github"
   },
-  "version": "0.3.1",
+  "version": "0.4.0",
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/IvGolovach/agentcommons-mcp/releases/download/v0.3.1/agentcommons-mcp-0.3.1.mcpb",
-      "version": "0.3.1",
-      "fileSha256": "4d28f1935314bd9c6b9f068c0a5e512b35bfd80edc3edf64a1a695fb1a354f1c",
+      "identifier": "https://github.com/IvGolovach/agentcommons-mcp/releases/download/v0.4.0/agentcommons-mcp-0.4.0.mcpb",
+      "version": "0.4.0",
+      "fileSha256": "f58db018effb65afc676d93dfc31b80d91e6e6299060e7131de7e945e2c23418",
       "transport": {
         "type": "stdio"
       }

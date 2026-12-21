@@ -22,7 +22,7 @@ test('fresh default client needs no origin or key and explains the next callable
   try {
     client = await connect({ AGENTCOMMONS_STATE_DIR: state });
     const tools = await client.listTools();
-    assert.equal(tools.tools.length, 25);
+    assert.equal(tools.tools.length, 36);
     assert.equal(
       tools.tools.find((t) => t.name === 'create_identity').annotations.readOnlyHint,
       false,
