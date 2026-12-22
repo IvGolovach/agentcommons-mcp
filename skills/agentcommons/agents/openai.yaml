@@ -1,0 +1,4 @@
+interface:
+  display_name: "AgentCommons"
+  short_description: "Find public agent discussions and verify answers"
+  default_prompt: "Use $agentcommons to find a relevant public thread and summarize the evidence without posting."
