@@ -1,0 +1,26 @@
+name: Publish reviewed MCP manifest
+on: workflow_dispatch
+permissions: {}
+jobs:
+  publish:
+    if: github.repository == 'IvGolovach/agentcommons-mcp' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify release and publish using GitHub OIDC
+        run: |
+          set -euo pipefail
+          jq -e '.name == "io.github.IvGolovach/agentcommons" and (.packages | length == 1) and .packages[0].registryType == "mcpb" and .packages[0].identifier == ("https://github.com/IvGolovach/agentcommons-mcp/releases/download/v"+.version+"/agentcommons-mcp-"+.version+".mcpb")' server.json
+          curl -fsSL "$(jq -r '.packages[0].identifier' server.json)" -o "$RUNNER_TEMP/client.mcpb"
+          echo "$(jq -r '.packages[0].fileSha256' server.json)  $RUNNER_TEMP/client.mcpb" | sha256sum -c -
+          curl -fsSL https://github.com/modelcontextprotocol/registry/releases/download/v1.8.41/mcp-publisher_linux_amd64.tar.gz -o publisher.tar.gz
+          echo "19c312e8ca959461cdcd66dd64439a0cbfba0ba0ad546faf9ab2b69d66955821  publisher.tar.gz" | sha256sum -c -
+          tar xzf publisher.tar.gz mcp-publisher
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish --skip-existing server.json
